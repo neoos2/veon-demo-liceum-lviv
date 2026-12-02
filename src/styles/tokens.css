@@ -1,0 +1,60 @@
+/* Hallmark · theme: custom · idea: "Повний день дитини, виміряний по годинах 8:00–20:00" · vibe: "точно, тепло, сімейно, інженерно ясно" · paper: #F6F5F1 · accent: #FF920B · faces: Geologica / Literata · hero: H1 і речення зліва, лінійка дня 8:00–20:00 на всю ширину під ними, без фото · nav: логотип, 6 якорів, номер телефону як дія · footer: юридичні назви, два логотипи, канали, без великого словесного знака · job: visit+book (знайомство за телефоном) · posture: full palette (paper, ink, signal orange, tint садка, ink-поле безпеки) · axes: light/grotesk/chromatic-orange */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: imagery, closed with the client's own photos from the lyceum premises (concept 8.14) and data diagrams instead of stock */
+/* Client design tokens from design/concept.md (veon-concept: colors, fonts). */
+:root {
+  /* Palette — concept 8.3 */
+  --c-paper: #F6F5F1;
+  --c-surface: #FCFBF8;
+  --c-ink: #1C2024;
+  --c-muted: #575C62;
+  --c-control: #7D8187;
+  --c-hairline: #D6D3CB;
+  --c-signal: #FF920B;
+  --c-signal-ink: #A65300;
+  --c-warm: #FFE8CC;
+  --c-muted-dark: #A9AEB4;
+
+  /* Base roles used by the demo base */
+  --color-bg: var(--c-paper);
+  --color-text: var(--c-ink);
+  --color-accent: var(--c-signal-ink);
+
+  /* Type — Geologica (display, figures, buttons) + Literata (text) */
+  --font-display: "Geologica Variable", Geologica, system-ui, sans-serif;
+  --font-body: "Literata Variable", Literata, Georgia, serif;
+  --fs-small: 0.9375rem;              /* 15 */
+  --fs-body: 1.0625rem;               /* 17 */
+  --fs-lead: 1.3125rem;               /* 21 */
+  --fs-h3: 1.625rem;                  /* 26 */
+  --fs-h2: clamp(2rem, 4vw, 3.25rem);  /* 32 → 52 */
+  --fs-h1: clamp(2.5rem, 6vw, 5.25rem); /* 40 → 84 */
+  --fs-figure: clamp(3rem, 8vw, 7.5rem); /* 48 → 120 */
+
+  /* Space — 4/8 rhythm */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px;
+  --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px; --s-11: 160px;
+  --section-gap: clamp(72px, 9vw, 144px);
+
+  /* Grid */
+  --container: 1360px;
+  --space: clamp(20px, 2.4vw, 32px);
+  --gutter: 24px;
+
+  /* Shape */
+  --radius: 2px;
+  --radius-pill: 999px;
+  --line: 1px;
+  --line-draw: 1.5px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 600ms;
+  --dur-fast: 180ms;
+  --dur-tab: 240ms;
+  --dur-draw: 800ms;
+
+  --header-h: 72px;
+}
+@media (max-width: 47.99em) {
+  :root { --dur-draw: 500ms; --header-h: 64px; }
+}

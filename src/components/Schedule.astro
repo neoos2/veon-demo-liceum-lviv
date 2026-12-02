@@ -1,0 +1,36 @@
+---
+// Lyceum day (C-106 + company.products_services): shown as given, overlaps are not "fixed" (UX-I16).
+// s/e — minutes from 8:00 on the 12-hour axis. Hour labels of the axis are drawn by CSS (::after attr(data-v)).
+const rows = [
+  { t: "08:00–09:00", n: "Зустріч, сніданок", s: 0, e: 60 },
+  { t: "09:00–13:20", n: "Уроки за державною програмою", s: 60, e: 320 },
+  { t: "13:20–13:40", n: "Обід", s: 320, e: 340 },
+  { t: "13:30–15:00", n: "Прогулянка", s: 330, e: 420 },
+  { t: "15:00–16:00", n: "Проєктна робота", s: 420, e: 480 },
+  { t: "16:00–17:30", n: "Заняття ІІ половини дня", d: "психологія, творчість, читання, програмування, моделювання", s: 480, e: 570 },
+  { t: "17:30–18:00", n: "Вечеря", s: 570, e: 600 },
+  { t: "18:00–20:00", n: "Вільна гра, зустріч батьків", s: 600, e: 720 },
+  { t: "16:00–20:00", n: "Гуртки", d: "паралельно, за додаткову оплату", s: 480, e: 720, extra: true },
+];
+const hours = Array.from({ length: 13 }, (_, i) => 8 + i);
+---
+<div class="sched" data-rec="R-009">
+  <div class="sched__axis" aria-hidden="true">
+    <span class="sched__axis-label">Час</span>
+    <span class="sched__scale">
+      {hours.map((h, i) => <span class="sched__hour" style={`--i:${i}`} data-v={`${h}:00`}></span>)}
+      <span class="sched__run"><span class="sched__dot"></span></span>
+    </span>
+  </div>
+  <ol class="sched__list" data-reveal="draw" aria-label="Розклад дня ліцею">
+    <li class="sched__grid" aria-hidden="true">{hours.map((_, i) => <span style={`--i:${i}`}></span>)}</li>
+    {rows.map((r, i) => (
+      <li class:list={["sched__row", { "sched__row--extra": r.extra }]} style={`--s:${r.s};--e:${r.e};--i:${i}`}>
+        <span class="sched__time num">{r.t}</span>
+        <span class="sched__name">{r.n}{r.d && <span class="sched__desc">{r.d}</span>}</span>
+        <span class="sched__bar" aria-hidden="true"><span class="sched__fill"></span></span>
+      </li>
+    ))}
+    <li class="sched__vrun" aria-hidden="true"><span class="sched__vdot"></span></li>
+  </ol>
+</div>

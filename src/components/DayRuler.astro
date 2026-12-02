@@ -1,0 +1,22 @@
+---
+// Hero signature: the day line 8:00–20:00. Scale numbers are drawn by CSS (::after attr(data-v)) — decorative, the caption carries the text.
+const hours = Array.from({ length: 13 }, (_, i) => 8 + i);
+const facts = ["Класи до 10 дітей", "STEM з 1 класу", "Укриття і власний генератор"];
+---
+<figure class="ruler">
+  <div class="ruler__ends" aria-hidden="true">
+    <span class="ruler__end" data-v="8:00"></span>
+    <span class="ruler__end ruler__end--last" data-v="20:00"></span>
+  </div>
+  <div class="ruler__track" aria-hidden="true">
+    <span class="ruler__line"></span>
+    <span class="ruler__ticks">
+      {hours.map((h, i) => <span class:list={["ruler__tick", { "is-major": i % 2 === 0 }]} style={`--i:${i}`} data-v={`${h}:00`}></span>)}
+    </span>
+    <span class="ruler__dot"></span>
+  </div>
+  <figcaption class="visually-hidden">Ліцей, садок і табір працюють з 8:00 до 20:00.</figcaption>
+  <ul class="ruler__facts">
+    {facts.map((f) => <li>{f}</li>)}
+  </ul>
+</figure>

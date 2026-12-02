@@ -1,0 +1,27 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { PHONE_HREF, PHONE_TEXT, EMAIL, INSTAGRAM, FACEBOOK, ADDRESS, SOON } from "../data/contacts";
+---
+<footer class="site-footer">
+  <div class="container site-footer__in">
+    <div class="site-footer__logos">
+      <a class="brand" href="#top" aria-label="Львівський Інженерний Ліцей — на початок сторінки"><img src="logo-school.svg" width="459" height="89" alt="Львівський Інженерний Ліцей" loading="lazy" /></a>
+      <img src="logo-sadok.svg" width="471" height="91" alt="Львівський Інженерний Садок" loading="lazy" />
+    </div>
+    <div class="site-footer__legal">
+      <p>Приватний заклад загальної середньої освіти «Львівський Інженерний Ліцей»</p>
+      <p>Приватний заклад дошкільної освіти «Львівський Інженерний Садок»</p>
+      <p class="site-footer__addr">Львів, {ADDRESS}, ЖК «Америка»</p>
+    </div>
+    <ul class="site-footer__links">
+      <li><a class="link" href={PHONE_HREF}>{PHONE_TEXT}</a></li>
+      <li><a class="link email" href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+      <li><a class="link" href={INSTAGRAM} rel="noopener" target="_blank">Instagram</a></li>
+      <li><a class="link" href={FACEBOOK} rel="noopener" target="_blank">Facebook</a></li>
+    </ul>
+    <ul class="site-footer__future">
+      <li><FutureLink note={SOON}>Про ліцей</FutureLink></li>
+      <li><FutureLink note={SOON}>Політика конфіденційності</FutureLink></li>
+    </ul>
+  </div>
+</footer>

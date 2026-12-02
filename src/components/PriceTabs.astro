@@ -1,0 +1,32 @@
+---
+// One price block (B-004…B-006). Without scripts all three tables are visible, each under its own heading.
+interface Row { name: string; sum?: string; unit?: string; note?: string; }
+interface Tab { id: string; label: string; title: string; rows: Row[]; }
+interface Props { tabs: Tab[]; }
+const { tabs } = Astro.props;
+---
+<div class="tabs" data-tabs>
+  <div class="tabs__list" role="tablist" aria-label="Напрям">
+    {tabs.map((t, i) => (
+      <button class="tabs__tab" type="button" role="tab" id={`tab-${t.id}`} aria-controls={`panel-${t.id}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>{t.label}</button>
+    ))}
+    <span class="tabs__bar" data-tab-bar aria-hidden="true"></span>
+  </div>
+  {tabs.map((t) => (
+    <section class="tabs__panel" id={`panel-${t.id}`} role="tabpanel" aria-labelledby={`tab-${t.id}`} tabindex="0">
+      <h3 class="tabs__title">{t.title}</h3>
+      <table class="price">
+        <caption class="visually-hidden">{t.title}</caption>
+        <tbody>
+          {t.rows.map((r) => (
+            <tr>
+              <th scope="row">{r.name}</th>
+              <td class="price__sum">{r.sum ? <><span class="num">{r.sum}</span> <span class="price__unit">{r.unit}</span></> : <span class="price__word">{r.unit}</span>}</td>
+              <td class="price__note">{r.note}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  ))}
+</div>

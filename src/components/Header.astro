@@ -1,0 +1,30 @@
+---
+import { PHONE_HREF, PHONE_TEXT } from "../data/contacts";
+const links = [
+  { href: "#litsei", label: "Ліцей" },
+  { href: "#sadok", label: "Садок" },
+  { href: "#tabir-gurtky", label: "Табір і гуртки" },
+  { href: "#vartist", label: "Вартість" },
+  { href: "#vstup", label: "Вступ" },
+  { href: "#kontakty", label: "Контакти" },
+];
+---
+<header class="site-header" data-header data-rec="R-003">
+  <div class="container site-header__in">
+    <a class="brand" href="#top" aria-label="Львівський Інженерний Ліцей — на початок сторінки">
+      <img class="brand__full" src="logo-school.svg" width="459" height="89" alt="Львівський Інженерний Ліцей" />
+      <img class="brand__mark" src="logo-mark.svg" width="150" height="150" alt="" />
+    </a>
+    <nav class="nav" id="menu" aria-label="Розділи головної" data-menu>
+      <ul class="nav__list">
+        {links.map((l) => <li><a class="nav__link" href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+    <a class="header-phone" href={PHONE_HREF}><span class="dot" aria-hidden="true"></span>{PHONE_TEXT}</a>
+    <a class="btn btn--primary btn--sm header-call" href={PHONE_HREF} aria-label={`Зателефонувати: ${PHONE_TEXT}`}><span class="btn__dot" aria-hidden="true"></span>Зателефонувати</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-btn>
+      <span class="menu-btn__lines" aria-hidden="true"></span>
+      <span class="visually-hidden">Меню</span>
+    </button>
+  </div>
+</header>

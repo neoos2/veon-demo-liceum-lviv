@@ -1,0 +1,355 @@
+---
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import Header from "../components/Header.astro";
+import DayRuler from "../components/DayRuler.astro";
+import Schedule from "../components/Schedule.astro";
+import PriceTabs from "../components/PriceTabs.astro";
+import Footer from "../components/Footer.astro";
+import FutureLink from "../components/FutureLink.astro";
+import Photo from "../components/Photo.astro";
+import Icon from "../components/Icon.astro";
+import { PHONE_HREF, PHONE_TEXT, ADDRESS, ADDRESS_NOTE, EMAIL, INSTAGRAM, FACEBOOK, MAP_HREF, SOON } from "../data/contacts";
+
+const directions = [
+  { key: "litsei", name: "Ліцей", who: "1–12 класи", mode: "Повний день, 8:00–20:00", exact: true, from: "18 000", unit: "грн/міс", anchor: "#litsei", go: "Програма і розклад" },
+  { key: "sadok", name: "Садок", who: "Діти від 2 до 6 років", mode: "Пів дня або повний день, 8:00–20:00", from: "9 600", unit: "грн/міс", anchor: "#sadok", go: "Ціни садка" },
+  { key: "tabir", name: "Денний табір", who: "Школярі на канікулах", mode: "Усі канікули, ПН–ПТ, 8:00–20:00", from: "1 500", unit: "грн/день", anchor: "#tabir-gurtky", go: "Умови табору" },
+  { key: "gurtky", name: "Гуртки й репетитори", who: "Діти від 1 року і дорослі", mode: "19 напрямів, розклад за телефоном", from: "200", unit: "грн/заняття", anchor: "#tabir-gurtky", go: "Список гуртків" },
+];
+const program = [
+  "За основу — програма Нової української школи",
+  "Поглиблена англійська",
+  "«Гарвардська методика множинного інтелекту»",
+  "STEM з 1 класу",
+  "Проєктне навчання та наукові тижні",
+  "Авторський курс розвитку особистості від Олени Вєдєрнікової",
+  "Заняття на свіжому повітрі",
+  "Без домашніх завдань",
+];
+const safety = ["Сертифіковане укриття", "Власний генератор", "Охорона й відеонагляд", "Автономне опалення", "Класи й групи до 10 дітей"];
+const clubs = [
+  { n: "Інженерна творчість", a: "7–10 років" }, { n: "Йога" }, { n: "Хореографія" }, { n: "Капоейра" }, { n: "Психолог" },
+  { n: "Малювання" }, { n: "Швидкочитання" }, { n: "Фортепіано" }, { n: "Вокал" }, { n: "Бандура" },
+  { n: "Англійська, групова" }, { n: "Англійська, індивідуальна" }, { n: "Speaking Club" }, { n: "Шахи" }, { n: "Підготовка до школи" },
+  { n: "Переднулівка" }, { n: "Ранній розвиток", a: "від 1 року" }, { n: "Арт-терапія", a: "для дорослих" }, { n: "Репетитори з усіх предметів" },
+];
+const priceTabs = [
+  { id: "litsei", label: "Ліцей", title: "Ліцей, 1–12 класи", rows: [
+    { name: "Навчання, абонемент", sum: "18 000", unit: "грн/міс" },
+    { name: "Вступний внесок", sum: "18 000", unit: "грн" },
+    { name: "Щорічний внесок", sum: "12 000", unit: "грн" },
+    { name: "Харчування, сертифікований кейтеринг", unit: "Окремо", note: "Оплачується додатково, ціну уточнюйте за телефоном" },
+    { name: "Гуртки", sum: "від 200", unit: "грн/заняття" },
+  ] },
+  { id: "sadok", label: "Садок", title: "Садок, 2–6 років", rows: [
+    { name: "Абонемент на пів дня", sum: "9 600", unit: "грн/міс" },
+    { name: "Абонемент на повний день", sum: "12 000", unit: "грн/міс" },
+    { name: "Харчування, 5 разів на день", sum: "275", unit: "грн/день" },
+    { name: "Гуртки", sum: "250–500", unit: "грн/урок" },
+    { name: "Вступні внески", unit: "Жодних" },
+  ] },
+  { id: "tabir", label: "Табір", title: "Денний табір на канікулах", rows: [
+    { name: "Один день", sum: "1 500", unit: "грн", note: "Харчування включено" },
+    { name: "Тиждень", sum: "6 000", unit: "грн", note: "Харчування включено" },
+    { name: "Місяць", sum: "20 000", unit: "грн", note: "Харчування включено" },
+    { name: "Бронювання", unit: "Оплата 1 дня", note: "Деталі за телефоном" },
+  ] },
+];
+const docsFirst = ["Форма 086/О", "Заява на прийом", "Копія свідоцтва про народження", "Заява на зарахування"];
+const docsOther = ["Особова справа", "Копія свідоцтва про народження", "Копії свідоцтв досягнень за кожний рік навчання", "Свідоцтво про закінчення початкової школи", "Форма 086/О", "Заява на зарахування"];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "EducationalOrganization",
+      "@id": "#litsei-org",
+      name: "Львівський Інженерний Ліцей",
+      legalName: "Приватний заклад загальної середньої освіти «Львівський Інженерний Ліцей»",
+      description: "Приватний ліцей 1–12 класів повного дня 8:00–20:00 у Львові: STEM з 1 класу, поглиблена англійська, класи до 10 дітей.",
+      telephone: "+380961235813",
+      email: EMAIL,
+      address: { "@type": "PostalAddress", streetAddress: "вул. Володимира Великого, 10-в", addressLocality: "Львів", addressCountry: "UA" },
+      openingHoursSpecification: { "@type": "OpeningHoursSpecification", opens: "08:00", closes: "20:00" },
+      sameAs: [INSTAGRAM, FACEBOOK],
+    },
+    {
+      "@type": "Preschool",
+      name: "Львівський Інженерний Садок",
+      legalName: "Приватний заклад дошкільної освіти «Львівський Інженерний Садок»",
+      telephone: "+380961235813",
+      email: EMAIL,
+      address: { "@type": "PostalAddress", streetAddress: "вул. Володимира Великого, 10-в", addressLocality: "Львів", addressCountry: "UA" },
+      openingHoursSpecification: { "@type": "OpeningHoursSpecification", opens: "08:00", closes: "20:00" },
+      parentOrganization: { "@id": "#litsei-org" },
+    },
+  ],
+};
+
+const title = "Приватний ліцей 1–12 і садок у Львові | Львівський Інженерний Ліцей";
+const description = "Ліцей 1–12 класів і садок 2–6 років повного дня 8:00–20:00 у ЖК «Америка», Львів. STEM з 1 класу, англійська, класи до 10 дітей, укриття. Ціни й вступ.";
+---
+<Base lang="uk" title={title} description={description} metaRec="SE-R001" mainRec="R-012">
+  <script slot="head" type="application/ld+json" data-rec="SE-R006" is:inline set:html={JSON.stringify(jsonLd)} />
+  <Header slot="header" />
+
+  <Section id="top" rec="R-001,R-011,GA-R002,MA-R004" class="hero" label="Перший екран">
+    <div class="container hero__grid">
+      <h1 class="hero__title" data-rec="SE-R002">Приватний ліцей 1–12 класів і садок у Львові</h1>
+      <p class="hero__lead">Повний день дитини з 8:00 до 20:00 в одному закладі: уроки, обід, прогулянка, проєктна робота й гуртки. Поруч — садок для дітей <span class="nw">2–6 років</span> і табір на всіх канікулах.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href={PHONE_HREF}><span class="btn__dot" aria-hidden="true"></span>Зателефонувати</a>
+        <a class="hero__phone" href={PHONE_HREF}>{PHONE_TEXT}</a>
+        <a class="link hero__more" href="#vstup">Як вступити</a>
+      </div>
+      <p class="hero__address"><span class="hero__address-street">{ADDRESS}</span><span>{ADDRESS_NOTE}</span></p>
+    </div>
+    <div class="container">
+      <DayRuler />
+    </div>
+  </Section>
+
+  <Section id="napriamy" rec="R-002,GA-R003" class="section dirs-sec">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Чотири напрями за однією адресою</h2>
+        <p class="sec-head__intro">Ліцей, садок, табір і гуртки працюють в одному місці, в ЖК «Америка». Дитина може прийти в садок у два роки й лишитися до 12 класу.</p>
+      </div>
+      <ul class="dirs">
+        {directions.map((d) => (
+          <li class:list={["dir", `dir--${d.key}`]}>
+            <h3 class="dir__name">{d.name}</h3>
+            <dl class="dir__meta">
+              <div><dt>Для кого</dt><dd>{d.who}</dd></div>
+              <div><dt>Режим</dt><dd>{d.mode}</dd></div>
+            </dl>
+            <p class="dir__price">{d.exact ? null : <span class="dir__from">від</span>} <span class="num dir__sum">{d.from}</span> <span class="dir__unit">{d.unit}</span></p>
+            <div class="dir__actions">
+              <a class="link dir__go" href={d.anchor}>{d.go}</a>
+              <FutureLink note={SOON}>Детальніше</FutureLink>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <figure class="wide-photo" data-reveal="photo">
+        <Photo name="litsei-hrupa" widths={[640, 1024, 1680]} width={1680} height={1120} sizes="(min-width: 1424px) 1360px, calc(100vw - 40px)" alt="Учні й педагоги Львівського Інженерного Ліцею біля стіни з логотипом ліцею" />
+        <figcaption>Учні й педагоги ліцею. Львів, {ADDRESS}</figcaption>
+      </figure>
+    </div>
+  </Section>
+
+  <Section id="litsei" class="section">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Ліцей від сніданку до вечері</h2>
+        <p class="sec-head__intro"><span class="nw">1–12 класи</span>, повний день з <span class="nw">8:00 до 20:00</span>. Класи до 10 дітей, STEM з 1 класу, без домашніх завдань.</p>
+      </div>
+      <div class="litsei grid12">
+        <div class="litsei__program">
+          <h3>Програма</h3>
+          <ul class="ticks">
+            {program.map((p) => <li>{p}</li>)}
+          </ul>
+        </div>
+        <div class="litsei__side">
+          <figure class="side-photo" data-reveal="photo">
+            <Photo name="litsei-laboratoriia" widths={[480, 800, 1200]} width={1200} height={800} sizes="(min-width: 1024px) 40vw, calc(100vw - 40px)" alt="Учні ліцею на уроці в лабораторії з мікроскопом і пробірками" />
+          </figure>
+          <h3 class="litsei__sub">Профілі старшої школи</h3>
+          <ul class="profiles">
+            <li>Математичний</li><li>Технологічний</li><li>Універсальний</li>
+          </ul>
+          <p class="small muted">За даними ЄДЕБО (каталог education.ua). Мова навчання українська.</p>
+        </div>
+      </div>
+      <div class="day">
+        <div class="day__head">
+          <h3>Розклад дня ліцею</h3>
+          <p class="muted">Гуртки йдуть паралельно з 16:00 до 20:00 і оплачуються окремо.</p>
+        </div>
+        <Schedule />
+      </div>
+      <div class="sec-cta">
+        <a class="btn btn--primary" href={PHONE_HREF}><span class="btn__dot" aria-hidden="true"></span>Зателефонувати щодо ліцею</a>
+        <span class="muted">Відповімо, чи є місце у вашому класі.</span>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="bezpeka" class="section safety">
+    <div class="container">
+      <h2 class="safety__title">Укриття, генератор і охорона</h2>
+      <ul class="safety__list">
+        {safety.map((s) => <li><span class="dot" aria-hidden="true"></span>{s}</li>)}
+      </ul>
+      <p class="safety__hours">Ліцей, садок і табір працюють з 8:00 до 20:00, усе в одній будівлі.</p>
+    </div>
+  </Section>
+
+  <Section id="sadok" class="section kinder">
+    <div class="container kinder__grid">
+      <div class="kinder__intro">
+        <img class="kinder__logo" src="logo-sadok.svg" width="471" height="91" alt="Львівський Інженерний Садок" loading="lazy" />
+        <h2>Садок для дітей від 2 до 6 років</h2>
+        <p class="kinder__lead">Пів дня або повний день з <span class="nw">8:00 до 20:00</span>. Ліцей <span class="nw">1–12 класів</span> за тією ж адресою.</p>
+        <a class="btn btn--dark" href={PHONE_HREF}><span class="btn__dot" aria-hidden="true"></span>Зателефонувати щодо садка</a>
+      </div>
+      <div class="kinder__prices">
+        <div class="kinder__figs">
+          <p class="fig"><span class="num fig__sum">9 600</span><span class="fig__unit">грн/міс, пів дня</span></p>
+          <p class="fig"><span class="num fig__sum">12 000</span><span class="fig__unit">грн/міс, повний день</span></p>
+        </div>
+        <dl class="facts">
+          <div><dt>Харчування, 5 разів на день</dt><dd><span class="num">275</span> грн/день</dd></div>
+          <div><dt>Гуртки в садку</dt><dd><span class="num">250–500</span> грн/урок</dd></div>
+        </dl>
+        <p class="kinder__claim">Жодних вступних внесків</p>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="tabir-gurtky" class="section">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Табір на канікулах і гуртки</h2>
+      </div>
+      <div class="camp grid12">
+        <div class="camp__tabir">
+          <h3>Денний табір</h3>
+          <p>Усі шкільні канікули: зимові, весняні, літні, осінні. З понеділка по пʼятницю, 8:00–20:00. Харчування включено.</p>
+          <ul class="camp__prices">
+            <li><span class="num">1 500</span><span>грн за день</span></li>
+            <li><span class="num">6 000</span><span>грн за тиждень</span></li>
+            <li><span class="num">20 000</span><span>грн за місяць</span></li>
+          </ul>
+          <p class="muted">Бронювання: оплата 1 дня. Деталі за телефоном.</p>
+          <figure class="side-photo" data-reveal="photo">
+            <Photo name="tabir-konstruktor" widths={[480, 800, 1200]} width={1200} height={800} sizes="(min-width: 1024px) 40vw, calc(100vw - 40px)" alt="Діти збирають конструктор за столом у ліцеї" />
+          </figure>
+        </div>
+        <div class="camp__clubs">
+          <h3>Гуртки, секції та репетитори</h3>
+          <p>Для дітей від 1 року і для дорослих. 19 напрямів:</p>
+          <ul class="clubs">
+            {clubs.map((c) => <li>{c.n}{c.a && <span class="clubs__age">{c.a}</span>}</li>)}
+          </ul>
+          <p class="muted">Розклад і ціни гуртків уточнюйте за телефоном. На сторінці ліцею гуртки від 200 грн за заняття, у садку 250–500 грн за урок.</p>
+          <a class="btn btn--line" href={PHONE_HREF}><span class="btn__dot" aria-hidden="true"></span>Зателефонувати щодо гуртків</a>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="vartist" rec="R-008,SM-R012,MA-R005" class="section prices-sec">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Вартість кожного напряму</h2>
+        <p class="sec-head__intro">Усі суми в одному місці: абонемент, внески, харчування.</p>
+      </div>
+      <PriceTabs tabs={priceTabs} />
+      <div class="sec-cta">
+        <a class="btn btn--primary" href={PHONE_HREF}><span class="btn__dot" aria-hidden="true"></span>Зателефонувати</a>
+        <FutureLink note={SOON}>Повна вартість</FutureLink>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="vstup" rec="R-005" class="section join">
+    <div class="container join__grid">
+      <div class="join__steps">
+        <h2>Як вступити в ліцей</h2>
+        <ol class="steps">
+          <li class="step">
+            <h3>Зателефонувати</h3>
+            <p>Розкажіть, у який клас іде дитина. Підкажемо, чи є місце, і домовимося про знайомство.</p>
+            <a class="step__phone" href={PHONE_HREF}>{PHONE_TEXT}</a>
+          </li>
+          <li class="step">
+            <h3>Прийти на знайомство</h3>
+            <p>Або на день відкритих дверей. Дату повідомляємо за телефоном.</p>
+            <FutureLink note={SOON}>Дні відкритих дверей</FutureLink>
+          </li>
+          <li class="step">
+            <h3>Подати документи</h3>
+            <div class="docs">
+              <div>
+                <h4>У 1 клас</h4>
+                <ul class="ticks ticks--small">{docsFirst.map((d) => <li>{d}</li>)}</ul>
+              </div>
+              <div>
+                <h4>В інші класи</h4>
+                <ul class="ticks ticks--small">{docsOther.map((d) => <li>{d}</li>)}</ul>
+              </div>
+            </div>
+            <FutureLink note={SOON}>Документи й бланки</FutureLink>
+          </li>
+        </ol>
+      </div>
+      <div class="join__form">
+        <form class="form" data-demo-form aria-labelledby="form-title" aria-describedby="form-note" novalidate>
+          <h3 id="form-title">Записатися на знайомство</h3>
+          <div class="field">
+            <label for="f-name">Ім'я</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" />
+          </div>
+          <div class="field">
+            <label for="f-tel">Телефон</label>
+            <input id="f-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" />
+          </div>
+          <div class="field">
+            <label for="f-class">Клас або вік дитини</label>
+            <input id="f-class" name="child" type="text" />
+          </div>
+          <span class="form__submit" role="button" aria-disabled="true" tabindex="0" aria-describedby="form-note">Надіслати заявку</span>
+          <p class="form__note" id="form-note">Онлайн-заявка з'явиться в повній версії сайту. Зараз найшвидше зателефонувати.</p>
+          <div class="form__alt">
+            <a class="btn btn--primary" href={PHONE_HREF}><span class="btn__dot" aria-hidden="true"></span>Зателефонувати</a>
+            <a class="link" href={INSTAGRAM} rel="noopener" target="_blank">Написати в Instagram</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="hto-my" class="section founder">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Ліцей мережі Олени Вєдєрнікової</h2>
+      </div>
+      <div class="founder__grid">
+        <figure class="founder__photo" data-reveal="photo">
+          <Photo name="zasnovnytsia-z-uchniamy" widths={[480, 800]} width={800} height={493} sizes="(min-width: 1024px) 56vw, calc(100vw - 40px)" alt="Олена Вєдєрнікова з учнями на прогулянці містом" />
+        </figure>
+        <figure class="quote">
+          <blockquote><p>Наша мета — навчити дітей не лише мислити, а й любити життя та вміти ним керувати.</p></blockquote>
+          <figcaption><strong>Олена Вєдєрнікова</strong> — засновниця мережі навчальних закладів, мама 4-х дітей</figcaption>
+        </figure>
+      </div>
+      <dl class="facts facts--wide">
+        <div><dt>Директор ліцею за даними ЄДЕБО</dt><dd>Вєдєрнікова Олена Павлівна</dd></div>
+        <div><dt>Мережа шкіл</dt><dd>4 школи в Києві: Осокорки, Виноградар, Теремки, Печерськ. І онлайн-школа.</dd></div>
+      </dl>
+    </div>
+  </Section>
+
+  <Section id="kontakty" rec="R-010,SM-R011" class="section contacts">
+    <div class="container">
+      <h2>Контакти ліцею й садка</h2>
+      <a class="contacts__phone num" href={PHONE_HREF}>{PHONE_TEXT}</a>
+      <ul class="contacts__list">
+        <li><Icon name="pin" /><div><span class="contacts__label">Адреса</span><span>Львів, {ADDRESS}, {ADDRESS_NOTE.replace(", Львів", "")}</span><a class="link" href={MAP_HREF} rel="noopener" target="_blank">Відкрити на карті</a></div></li>
+        <li><Icon name="clock" /><div><span class="contacts__label">Години</span><span>Ліцей і садок: 8:00–20:00</span><span>Табір: ПН–ПТ, 8:00–20:00</span></div></li>
+        <li><Icon name="mail" /><div><span class="contacts__label">E-mail</span><a class="link email" href={`mailto:${EMAIL}`}>{EMAIL}</a></div></li>
+        <li><Icon name="instagram" /><div><span class="contacts__label">Instagram</span><a class="link" href={INSTAGRAM} rel="noopener" target="_blank">Сторінка ліцею в Instagram</a></div></li>
+        <li><Icon name="facebook" /><div><span class="contacts__label">Facebook</span><a class="link" href={FACEBOOK} rel="noopener" target="_blank">Сторінка ліцею у Facebook</a></div></li>
+      </ul>
+      <div class="sec-cta">
+        <a class="btn btn--primary" href={PHONE_HREF}><span class="btn__dot" aria-hidden="true"></span>Зателефонувати</a>
+        <a class="btn btn--line" href={INSTAGRAM} rel="noopener" target="_blank"><Icon name="instagram" />Написати в Instagram</a>
+      </div>
+    </div>
+  </Section>
+
+  <Footer slot="footer" />
+</Base>
